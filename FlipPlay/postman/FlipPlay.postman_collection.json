@@ -1,0 +1,177 @@
+{
+  "info": {
+    "_postman_id": "flipplay-modul6-demo-0001",
+    "name": "FlipPlay API (Modul 4-6)",
+    "description": "Collection pengujian endpoint API FlipPlay untuk Demo Modul 6.\n\nCara pakai:\n1. Jalankan backend: php artisan serve (http://127.0.0.1:8000)\n2. Sesuaikan variable baseUrl bila alamat berbeda.\n3. Jalankan request Login, lalu salin nilai authorization.token dari respons ke variable token di tab Variables collection ini.\n4. Endpoint Creator Studio khusus role creator: creator@flipplay.com / creator123\n5. Endpoint media publik tidak membutuhkan token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" },
+    { "key": "userId", "value": "1" },
+    { "key": "mediaId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pengguna Baru\",\n  \"email\": \"pengguna.baru@email.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"creator@flipplay.com\",\n  \"password\": \"creator123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "description": "Respons berisi authorization.token. Salin token tersebut ke variable token collection ini untuk menjalankan endpoint terproteksi. Contoh akun lain: user@flipplay.com / user123 (role user)."
+          }
+        },
+        {
+          "name": "Me (profil pengguna aktif)",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "url": { "raw": "{{baseUrl}}/auth/logout", "host": ["{{baseUrl}}"], "path": ["auth", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Media (Publik)",
+      "item": [
+        {
+          "name": "Get Daftar Media",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/media?search=",
+              "host": ["{{baseUrl}}"],
+              "path": ["media"],
+              "query": [{ "key": "search", "value": "", "description": "Opsional: kata kunci judul" }]
+            }
+          }
+        },
+        {
+          "name": "Get Detail Media",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/media/{{mediaId}}", "host": ["{{baseUrl}}"], "path": ["media", "{{mediaId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Creator Studio (role creator)",
+      "item": [
+        {
+          "name": "Get Daftar Media Creator Studio",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "url": { "raw": "{{baseUrl}}/creator-studio/media", "host": ["{{baseUrl}}"], "path": ["creator-studio", "media"] }
+          }
+        },
+        {
+          "name": "Tambah Media + Upload Thumbnail",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "Hoshizora Beyond", "type": "text" },
+                { "key": "type", "value": "Anime", "type": "text" },
+                { "key": "genre", "value": "Fantasy", "type": "text" },
+                { "key": "description", "value": "Anime fantasy tentang langit berbintang.", "type": "text" },
+                { "key": "release_year", "value": "2026", "type": "text" },
+                { "key": "thumbnail", "src": "", "type": "file", "description": "Wajib. Gambar jpg/jpeg/png/webp, maks 2MB. Klik field ini di Postman untuk memilih file." }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/creator-studio/media", "host": ["{{baseUrl}}"], "path": ["creator-studio", "media"] }
+          }
+        },
+        {
+          "name": "Ubah Media (PATCH via _method=PATCH)",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "_method", "value": "PATCH", "type": "text" },
+                { "key": "title", "value": "Hoshizora Beyond (Revisi)", "type": "text" },
+                { "key": "thumbnail", "src": "", "type": "file", "description": "Opsional saat mengubah. Kosongkan untuk mempertahankan file lama." }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/creator-studio/media/{{mediaId}}", "host": ["{{baseUrl}}"], "path": ["creator-studio", "media", "{{mediaId}}"] },
+            "description": "PHP tidak mem-parsing multipart/form-data untuk method PATCH, sehingga frontend (dan request ini) mengirim POST dengan field _method=PATCH (method spoofing Laravel). Route backend menerima PATCH/PUT/POST."
+          }
+        },
+        {
+          "name": "Hapus Media",
+          "request": {
+            "method": "DELETE",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "url": { "raw": "{{baseUrl}}/creator-studio/media/{{mediaId}}", "host": ["{{baseUrl}}"], "path": ["creator-studio", "media", "{{mediaId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Koleksi Pengguna",
+      "item": [
+        {
+          "name": "Get Koleksi Pengguna",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "url": { "raw": "{{baseUrl}}/users/{{userId}}/collection", "host": ["{{baseUrl}}"], "path": ["users", "{{userId}}", "collection"] }
+          }
+        },
+        {
+          "name": "Tambah Media ke Koleksi",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": {{mediaId}}\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/users/{{userId}}/collection", "host": ["{{baseUrl}}"], "path": ["users", "{{userId}}", "collection"] }
+          }
+        },
+        {
+          "name": "Hapus Media dari Koleksi",
+          "request": {
+            "method": "DELETE",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "url": { "raw": "{{baseUrl}}/users/{{userId}}/collection/{{mediaId}}", "host": ["{{baseUrl}}"], "path": ["users", "{{userId}}", "collection", "{{mediaId}}"] }
+          }
+        }
+      ]
+    }
+  ]
+}
