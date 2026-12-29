@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar — FlipPlay</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: '#0B0B1F',
+              card: '#151530',
+              brand: { 400: '#e879f9', 500: '#d946ef', 600: '#a855f7', 700: '#7c3aed' },
+              accent: '#22d3ee',
+            },
+            fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          },
+        },
+      };
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-ink text-slate-100 antialiased">
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-ink/90 backdrop-blur">
+    <nav aria-label="Navigasi utama" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-violet-700 font-black">▶</span>
+        <span class="text-xl font-extrabold tracking-tight">Flip<span class="text-fuchsia-400">Play</span></span>
+      </a>
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="index.html" class="text-sm font-semibold text-slate-300 hover:text-white">Beranda</a>
+        <a href="creator-studio.html" class="creator-studio-menu hidden text-sm font-semibold text-slate-300 hover:text-white">Creator Studio</a>
+        <span class="auth-user hidden items-center gap-3">
+          <span class="nav-user-name text-sm font-semibold text-white"></span>
+          <span class="nav-user-role rounded-full bg-fuchsia-500/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-fuchsia-300"></span>
+          <button type="button" class="logout-btn rounded-full bg-fuchsia-500 px-5 py-2.5 text-sm font-bold hover:bg-fuchsia-400">Logout</button>
+        </span>
+        <a href="login.html" class="auth-guest text-sm font-semibold text-slate-300 hover:text-white">Masuk</a>
+      </div>
+      <span class="auth-user hidden items-center gap-2 md:hidden">
+        <button type="button" class="logout-btn rounded-full bg-fuchsia-500 px-4 py-2 text-sm font-bold">Logout</button>
+      </span>
+    </nav>
+  </header>
+
+  <main class="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div aria-hidden="true" class="absolute -top-10 left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-fuchsia-600/25 blur-3xl"></div>
+
+    <div id="flash-message" role="status" class="relative mx-auto mb-6 hidden max-w-md rounded-2xl border border-cyan-300/30 bg-cyan-400/10 p-4 text-center">
+      <p id="flash-message-text" class="text-sm font-semibold text-cyan-200"></p>
+    </div>
+
+    <section aria-labelledby="register-title" class="relative mx-auto max-w-md rounded-3xl border border-white/10 bg-card p-6 sm:p-8">
+      <p class="text-sm font-bold uppercase tracking-widest text-fuchsia-400">Buat akun baru</p>
+      <h1 id="register-title" class="mt-2 text-3xl font-extrabold">Daftar FlipPlay</h1>
+      <p class="mt-2 text-sm text-slate-400">Akun baru otomatis memiliki role <strong class="text-white">user</strong>.</p>
+
+      <form id="register-form" novalidate class="mt-6 space-y-4" aria-label="Form registrasi">
+        <div>
+          <label for="name" class="mb-1.5 block text-sm font-semibold">Nama</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Nama kamu"
+            class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-fuchsia-400" />
+          <p id="error-name" role="alert" class="mt-1 text-xs font-medium text-red-300"></p>
+        </div>
+
+        <div>
+          <label for="email" class="mb-1.5 block text-sm font-semibold">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="kamu@email.com"
+            class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-fuchsia-400" />
+          <p id="error-email" role="alert" class="mt-1 text-xs font-medium text-red-300"></p>
+        </div>
+
+        <div>
+          <label for="password" class="mb-1.5 block text-sm font-semibold">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter"
+            class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-fuchsia-400" />
+          <p id="error-password" role="alert" class="mt-1 text-xs font-medium text-red-300"></p>
+        </div>
+
+        <div>
+          <label for="password_confirmation" class="mb-1.5 block text-sm font-semibold">Konfirmasi Password</label>
+          <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Ulangi password kamu"
+            class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-fuchsia-400" />
+          <p id="error-password_confirmation" role="alert" class="mt-1 text-xs font-medium text-red-300"></p>
+        </div>
+
+        <p id="error-message" role="alert" class="text-sm font-semibold text-red-300"></p>
+
+        <button type="submit" class="w-full rounded-full bg-fuchsia-500 py-3.5 text-sm font-bold hover:bg-fuchsia-400 disabled:cursor-not-allowed disabled:opacity-60">Daftar</button>
+      </form>
+
+      <p class="mt-5 text-center text-sm text-slate-400">
+        Sudah punya akun?
+        <a href="login.html" class="font-bold text-fuchsia-300 hover:text-fuchsia-200">Masuk di sini</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

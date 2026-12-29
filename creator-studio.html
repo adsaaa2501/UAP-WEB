@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Studio — FlipPlay</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: '#0B0B1F',
+              card: '#151530',
+              brand: { 400: '#e879f9', 500: '#d946ef', 600: '#a855f7', 700: '#7c3aed' },
+              accent: '#22d3ee',
+            },
+            fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          },
+        },
+      };
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-ink text-slate-100 antialiased">
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-ink/90 backdrop-blur">
+    <nav aria-label="Navigasi utama" class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-violet-700 font-black">▶</span>
+        <span class="text-xl font-extrabold tracking-tight">Flip<span class="text-fuchsia-400">Play</span></span>
+      </a>
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="index.html" class="text-sm font-semibold text-slate-300 hover:text-white">Beranda</a>
+        <a href="creator-studio.html" class="creator-studio-menu hidden text-sm font-semibold text-white">Creator Studio</a>
+        <span class="auth-user hidden items-center gap-3">
+          <span class="nav-user-name text-sm font-semibold text-white"></span>
+          <span class="nav-user-role rounded-full bg-fuchsia-500/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-fuchsia-300"></span>
+          <button type="button" class="logout-btn rounded-full bg-fuchsia-500 px-5 py-2.5 text-sm font-bold hover:bg-fuchsia-400">Logout</button>
+        </span>
+        <a href="login.html" class="auth-guest text-sm font-semibold text-slate-300 hover:text-white">Masuk</a>
+        <a href="register.html" class="auth-guest rounded-full bg-fuchsia-500 px-5 py-2.5 text-sm font-bold hover:bg-fuchsia-400">Mulai Gratis</a>
+      </div>
+      <span class="auth-user hidden items-center gap-2 md:hidden">
+        <button type="button" class="logout-btn rounded-full bg-fuchsia-500 px-4 py-2 text-sm font-bold">Logout</button>
+      </span>
+    </nav>
+  </header>
+
+  <main class="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div id="flash-message" role="status" class="mb-6 hidden rounded-2xl border border-cyan-300/30 bg-cyan-400/10 p-4 text-center">
+      <p id="flash-message-text" class="text-sm font-semibold text-cyan-200"></p>
+    </div>
+
+    <p class="text-sm font-bold uppercase tracking-widest text-fuchsia-400">Creator Studio</p>
+    <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">Kelola Konten FlipPlay</h1>
+    <p class="mt-2 max-w-2xl text-slate-400">Halaman ini hanya dapat dibuka oleh pengguna dengan role <strong class="text-white">creator</strong>. Konten yang ditambahkan akan langsung tampil di halaman utama.</p>
+
+    <div id="creator-success" role="status" class="mt-6 hidden rounded-2xl border border-emerald-300/30 bg-emerald-400/10 p-4 text-sm font-semibold text-emerald-200"></div>
+
+    <div id="creator-error" role="alert" class="mt-6 hidden rounded-2xl border border-red-400/30 bg-red-500/10 p-4">
+      <p id="creator-error-text" class="text-sm font-semibold text-red-200"></p>
+    </div>
+
+    <!-- ===== Form tambah / ubah konten (FormData + upload) ===== -->
+    <section aria-labelledby="creator-form-title" class="mt-8 rounded-3xl border border-white/10 bg-card p-6 sm:p-8">
+      <h2 id="creator-form-title" class="text-2xl font-extrabold">Tambah Konten Baru</h2>
+
+      <form id="creator-form" novalidate class="mt-6 grid gap-4 sm:grid-cols-2" aria-label="Form konten creator">
+        <div>
+          <label for="title" class="mb-1.5 block text-sm font-semibold">Judul <span class="text-red-300">*</span></label>
+          <input id="title" name="title" type="text" placeholder="Judul konten (unik)"
+            class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-fuchsia-400" />
+          <p id="error-title" role="alert" class="mt-1 text-xs font-medium text-red-300"></p>
+        </div>
+
+        <div>
+          <label for="type" class="mb-1.5 block text-sm font-semibold">Jenis <span class="text-red-300">*</span></label>
+          <select id="type" name="type" class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none focus:border-fuchsia-400">
+            <option value="">Pilih jenis konten</option>
+            <option value="Anime">Anime</option>
+            <option value="Drama">Drama</option>
+            <option value="Manga">Manga</option>
+            <option value="Light Novel">Light Novel</option>
+          </select>
+          <p id="error-type" role="alert" class="mt-1 text-xs font-medium text-red-300"></p>
+        </div>
+
+        <div>
+          <label for="genre" class="mb-1.5 block text-sm font-semibold">Genre</label>
+          <input id="genre" name="genre" type="text" placeholder="Action, Romance, Fantasy, ..."
+            class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-fuchsia-400" />
+          <p id="error-genre" role="alert" class="mt-1 text-xs font-medium text-red-300"></p>
+        </div>
+
+        <div>
+          <label for="release_year" class="mb-1.5 block text-sm font-semibold">Tahun Rilis</label>
+          <input id="release_year" name="release_year" type="text" maxlength="4" placeholder="2026"
+            class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-fuchsia-400" />
+          <p id="error-release_year" role="alert" class="mt-1 text-xs font-medium text-red-300"></p>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="description" class="mb-1.5 block text-sm font-semibold">Deskripsi</label>
+          <textarea id="description" name="description" rows="3" placeholder="Deskripsi singkat konten..."
+            class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-fuchsia-400"></textarea>
+          <p id="error-description" role="alert" class="mt-1 text-xs font-medium text-red-300"></p>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="thumbnail" class="mb-1.5 block text-sm font-semibold">Thumbnail / Cover <span class="text-red-300">*</span></label>
+          <input id="thumbnail" name="thumbnail" type="file" accept="image/*"
+            class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none focus:border-fuchsia-400 file:mr-3 file:rounded-full file:border-0 file:bg-fuchsia-500 file:px-4 file:py-1.5 file:text-sm file:font-bold file:text-white hover:file:bg-fuchsia-400" />
+          <p id="thumbnail-help" class="mt-1 text-xs text-slate-400">Wajib diisi saat menambah konten. Format jpg, jpeg, png, atau webp, maksimal 2MB.</p>
+          <p id="error-thumbnail" role="alert" class="mt-1 text-xs font-medium text-red-300"></p>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
+          <button type="submit" class="rounded-full bg-fuchsia-500 px-7 py-3.5 text-sm font-bold hover:bg-fuchsia-400 disabled:cursor-not-allowed disabled:opacity-60">Tambah Konten</button>
+          <button id="cancel-edit-btn" type="button" class="hidden rounded-full border border-white/20 px-7 py-3.5 text-sm font-bold hover:bg-white/10">Batal Ubah</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Daftar konten ===== -->
+    <section aria-labelledby="creator-list-title" class="mt-12">
+      <h2 id="creator-list-title" class="text-2xl font-extrabold">Konten Saya</h2>
+
+      <div id="creator-loading" role="status" aria-live="polite" class="mt-6 hidden rounded-3xl border border-white/10 bg-card p-10 text-center text-sm font-semibold text-slate-300">
+        Memuat konten Creator Studio...
+      </div>
+
+      <div id="creator-media-list" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+
+      <div id="creator-empty" class="mt-6 hidden rounded-3xl border border-white/10 bg-card p-10 text-center text-sm font-semibold text-slate-400">
+        Belum ada konten. Tambahkan konten pertama melalui form di atas.
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/creator.js"></script>
+</body>
+</html>

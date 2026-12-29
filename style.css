@@ -1,0 +1,20 @@
+/* ==========================================================================
+   FlipPlay — Gaya lokal
+   Gaya utama memakai utility class Tailwind; file ini hanya untuk hal yang
+   tidak praktis ditulis sebagai utility.
+   ========================================================================== */
+
+/* Tipografi dasar */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Sembunyikan scrollbar, tetapi elemen tetap bisa di-scroll */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE & Edge lama */
+  scrollbar-width: none; /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}

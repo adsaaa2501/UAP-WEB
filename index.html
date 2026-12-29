@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipPlay — Anime, Drama, Manga & Light Novel dalam Satu Aplikasi</title>
+  <meta
+    name="description"
+    content="FlipPlay adalah platform hiburan digital generasi baru: streaming anime & drama plus baca manga & light novel dalam satu pengalaman terpadu."
+  />
+
+  <!-- Tailwind CSS (CDN) + konfigurasi tema -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Konfigurasi tema Tailwind. Dibuat inline agar tetap terbaca tepat setelah CDN.
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: '#0B0B1F',
+              card: '#151530',
+              brand: {
+                400: '#e879f9',
+                500: '#d946ef',
+                600: '#a855f7',
+                700: '#7c3aed',
+              },
+              accent: '#22d3ee',
+            },
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Gaya lokal -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-ink text-slate-100 antialiased">
+  <!-- ===== NAVBAR ===== -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-ink/90 backdrop-blur">
+    <nav
+      aria-label="Navigasi utama"
+      class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
+    >
+      <a href="#beranda" class="flex items-center gap-2">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-violet-700 font-black">▶</span>
+        <span class="text-xl font-extrabold tracking-tight">Flip<span class="text-fuchsia-400">Play</span></span>
+      </a>
+
+      <ul class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
+        <li><a href="#beranda" class="hover:text-white">Beranda</a></li>
+        <li><a href="#fitur" class="hover:text-white">Fitur</a></li>
+        <li><a href="#katalog" class="hover:text-white">Katalog</a></li>
+        <li><a href="#harga" class="hover:text-white">Harga</a></li>
+        <li><a href="#kontak" class="hover:text-white">Kontak</a></li>
+      </ul>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="creator-studio.html" class="creator-studio-menu hidden text-sm font-semibold text-fuchsia-300 hover:text-fuchsia-200">Creator Studio</a>
+        <span class="auth-user hidden items-center gap-3">
+          <span class="nav-user-name text-sm font-semibold text-white"></span>
+          <span class="nav-user-role rounded-full bg-fuchsia-500/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-fuchsia-300"></span>
+          <button type="button" class="logout-btn rounded-full bg-fuchsia-500 px-5 py-2.5 text-sm font-bold hover:bg-fuchsia-400">Logout</button>
+        </span>
+        <a href="login.html" class="auth-guest text-sm font-semibold text-slate-300 hover:text-white">Masuk</a>
+        <a href="register.html" class="auth-guest rounded-full bg-fuchsia-500 px-5 py-2.5 text-sm font-bold hover:bg-fuchsia-400">Mulai Gratis</a>
+      </div>
+
+      <button
+        id="menuBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+        aria-label="Buka menu"
+        class="rounded-lg p-2 hover:bg-white/10 md:hidden"
+      >
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="hidden border-t border-white/10 px-4 pb-5 pt-3 md:hidden">
+      <ul class="space-y-1 text-sm font-medium">
+        <li><a href="#beranda" class="block rounded-lg px-3 py-2 hover:bg-white/10">Beranda</a></li>
+        <li><a href="#fitur" class="block rounded-lg px-3 py-2 hover:bg-white/10">Fitur</a></li>
+        <li><a href="#katalog" class="block rounded-lg px-3 py-2 hover:bg-white/10">Katalog</a></li>
+        <li><a href="#harga" class="block rounded-lg px-3 py-2 hover:bg-white/10">Harga</a></li>
+        <li><a href="#kontak" class="block rounded-lg px-3 py-2 hover:bg-white/10">Kontak</a></li>
+        <li class="creator-studio-menu hidden"><a href="creator-studio.html" class="block rounded-lg px-3 py-2 font-bold text-fuchsia-300 hover:bg-white/10">Creator Studio</a></li>
+        <li class="auth-guest"><a href="login.html" class="block rounded-lg px-3 py-2 hover:bg-white/10">Masuk</a></li>
+        <li class="auth-user hidden px-3 py-2">
+          <span class="nav-user-name font-semibold text-white"></span>
+          <span class="nav-user-role ml-1 rounded-full bg-fuchsia-500/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-fuchsia-300"></span>
+        </li>
+      </ul>
+      <a href="register.html" class="auth-guest mt-3 block rounded-full bg-fuchsia-500 px-5 py-2.5 text-center text-sm font-bold">Mulai Gratis</a>
+      <button type="button" class="auth-user logout-btn mt-3 hidden w-full rounded-full bg-fuchsia-500 px-5 py-2.5 text-sm font-bold">Logout</button>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div id="flash-message" role="status" class="mt-6 hidden rounded-2xl border border-cyan-300/30 bg-cyan-400/10 p-4 text-center">
+        <p id="flash-message-text" class="text-sm font-semibold text-cyan-200"></p>
+      </div>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section aria-labelledby="hero-title" class="relative overflow-hidden">
+      <div aria-hidden="true" class="absolute -top-32 left-1/2 h-96 w-[60rem] -translate-x-1/2 rounded-full bg-fuchsia-600/30 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-14 sm:px-6 lg:grid-cols-2 lg:px-8 lg:pt-20">
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-4 py-1.5 text-xs font-semibold text-fuchsia-300">
+            ✨ Platform hiburan generasi baru
+          </p>
+
+          <h1 id="hero-title" class="mt-5 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+            Nonton & Baca
+            <span class="bg-gradient-to-r from-fuchsia-400 to-cyan-300 bg-clip-text text-transparent">Semua Seru</span>
+            dalam Satu Aplikasi
+          </h1>
+
+          <p class="mt-5 max-w-xl text-slate-300">
+            FlipPlay menggabungkan streaming <strong class="text-white">anime &amp; drama</strong> dengan
+            <strong class="text-white">manga &amp; light novel</strong>. Satu akun, satu langganan,
+            pengalaman terpadu di HP, tablet, dan desktop.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#katalog" class="rounded-full bg-fuchsia-500 px-7 py-3.5 text-center text-sm font-bold hover:bg-fuchsia-400">Jelajahi Katalog</a>
+            <a href="#fitur" class="rounded-full border border-white/20 px-7 py-3.5 text-center text-sm font-bold hover:bg-white/10">Lihat Fitur ▸</a>
+          </div>
+
+          <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 text-center">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-3">
+              <dt class="text-xs text-slate-400">Pengguna</dt>
+              <dd class="text-lg font-extrabold">50K+</dd>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-3">
+              <dt class="text-xs text-slate-400">Judul</dt>
+              <dd class="text-lg font-extrabold">1.200+</dd>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-3">
+              <dt class="text-xs text-slate-400">Rating</dt>
+              <dd class="text-lg font-extrabold">4.9 ★</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <figure class="rounded-3xl border border-white/10 bg-card p-5">
+            <div class="flex h-36 items-end rounded-2xl bg-gradient-to-br from-violet-600 via-fuchsia-500 to-orange-400 p-3">
+              <span class="rounded-full bg-black/60 px-3 py-1 text-xs font-bold">▶ Anime • EP 12</span>
+            </div>
+            <figcaption class="mt-3 text-sm">
+              <p class="font-bold">Hoshizora Beyond</p>
+              <p class="text-slate-400">Streaming 1080p • Sub Indo</p>
+            </figcaption>
+          </figure>
+
+          <figure class="rounded-3xl border border-white/10 bg-card p-5 sm:mt-8">
+            <div class="h-36 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-700 p-3 text-xs leading-relaxed text-blue-950">
+              “Chapter 42 — Langit terbelah dua saat Yuna membuka gerbang terakhir...”
+              <span class="mt-2 block font-bold">📖 Reading Mode</span>
+            </div>
+            <figcaption class="mt-3 text-sm">
+              <p class="font-bold">Light Novel: Sky Gate</p>
+              <p class="text-slate-400">Mode malam • Bookmark sync</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== THE VIBE GRID ===== -->
+    <section id="vibe-grid" aria-labelledby="vibe-grid-title" class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="text-sm font-bold uppercase tracking-widest text-fuchsia-400">✨ The Vibe Grid</p>
+        <h2 id="vibe-grid-title" class="mt-2 text-3xl font-extrabold sm:text-4xl">Temukan aura hibermu</h2>
+        <p class="mt-3 text-slate-400">
+          Cari anime, manga, dan drama Korea dalam satu grid, lalu saring sesuai vibe yang kamu inginkan.
+        </p>
+      </div>
+
+      <!-- Pencarian -->
+      <div class="mx-auto mt-8 max-w-xl">
+        <label for="vibeSearch" class="sr-only">Cari anime atau manga berdasarkan judul</label>
+        <div class="relative">
+          <span aria-hidden="true" class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input
+            id="vibeSearch"
+            type="text"
+            autocomplete="off"
+            placeholder="Cari anime atau manga..."
+            class="w-full rounded-full border border-white/10 bg-card py-3.5 pl-12 pr-4 text-sm font-medium text-slate-100 outline-none placeholder:text-slate-500 focus:border-fuchsia-400"
+          />
+        </div>
+      </div>
+
+      <!-- Filter aura -->
+      <div id="auraButtons" class="mt-6 flex flex-wrap items-center justify-center gap-3" role="group" aria-labelledby="aura-title">
+        <h3 id="aura-title" class="sr-only">Filter berdasarkan aura</h3>
+        <button type="button" data-aura="Adrenalin" aria-pressed="false" class="aura-btn rounded-full border border-white/10 bg-card px-5 py-2.5 text-sm font-bold text-slate-200 transition hover:border-fuchsia-400 hover:text-white">⚡ Adrenalin</button>
+        <button type="button" data-aura="Romansa" aria-pressed="false" class="aura-btn rounded-full border border-white/10 bg-card px-5 py-2.5 text-sm font-bold text-slate-200 transition hover:border-rose-400 hover:text-white">💕 Romansa</button>
+        <button type="button" data-aura="Santai" aria-pressed="false" class="aura-btn rounded-full border border-white/10 bg-card px-5 py-2.5 text-sm font-bold text-slate-200 transition hover:border-cyan-300 hover:text-white">☁️ Santai</button>
+        <button type="button" data-aura="Maraton" aria-pressed="false" class="aura-btn rounded-full border border-white/10 bg-card px-5 py-2.5 text-sm font-bold text-slate-200 transition hover:border-amber-300 hover:text-white">🍿 Maraton</button>
+      </div>
+
+      <!-- Hasil -->
+      <div id="vibeGrid" class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+
+      <div id="vibeLoading" role="status" aria-live="polite" class="mt-12 hidden rounded-3xl border border-white/10 bg-card p-10 text-center text-sm font-semibold text-slate-300">
+        Memuat vibe terbaik untukmu...
+      </div>
+
+      <div id="vibeError" role="alert" class="mt-12 hidden rounded-3xl border border-red-400/30 bg-red-500/10 p-10 text-center">
+        <p id="vibeErrorText" class="text-sm font-semibold text-red-300"></p>
+        <button id="vibeRetry" type="button" class="mt-4 rounded-full bg-fuchsia-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-fuchsia-400">Coba Lagi</button>
+      </div>
+
+      <div id="vibeEmpty" class="mt-12 hidden rounded-3xl border border-white/10 bg-card p-10 text-center text-sm font-semibold text-slate-400"></div>
+    </section>
+
+    <!-- ===== FITUR ===== -->
+    <section id="fitur" aria-labelledby="fitur-title" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <p class="text-sm font-bold uppercase tracking-widest text-fuchsia-400">Kenapa FlipPlay?</p>
+      <h2 id="fitur-title" class="mt-2 text-3xl font-extrabold sm:text-4xl">Satu aplikasi untuk semua hiburanmu</h2>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="rounded-3xl border border-white/10 bg-card p-6 hover:border-fuchsia-400/40">
+          <p class="text-3xl">🎬</p>
+          <h3 class="mt-3 font-bold">Streaming HD Cepat</h3>
+          <p class="mt-2 text-sm text-slate-400">Anime &amp; drama dengan subtitle Indonesia, resolusi hingga 4K dan tanpa buffering.</p>
+        </article>
+
+        <article class="rounded-3xl border border-white/10 bg-card p-6 hover:border-fuchsia-400/40">
+          <p class="text-3xl">📚</p>
+          <h3 class="mt-3 font-bold">Reading Mode Nyaman</h3>
+          <p class="mt-2 text-sm text-slate-400">Manga vertikal-scroll dan light novel mode malam, font adjustable, bookmark otomatis.</p>
+        </article>
+
+        <article class="rounded-3xl border border-white/10 bg-card p-6 hover:border-fuchsia-400/40">
+          <p class="text-3xl">🔄</p>
+          <h3 class="mt-3 font-bold">Lanjut Lintas Device</h3>
+          <p class="mt-2 text-sm text-slate-400">Mulai nonton di HP, lanjut baca di laptop. Progress tersinkron real-time.</p>
+        </article>
+
+        <article class="rounded-3xl border border-white/10 bg-card p-6 hover:border-fuchsia-400/40">
+          <p class="text-3xl">⬇️</p>
+          <h3 class="mt-3 font-bold">Offline &amp; Hemat</h3>
+          <p class="mt-2 text-sm text-slate-400">Download episode &amp; chapter untuk dibaca offline. Satu langganan untuk semua.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== KATALOG ===== -->
+    <section id="katalog" aria-labelledby="katalog-title" class="border-y border-white/10 bg-white/[0.02]">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-widest text-cyan-300">Katalog unggulan</p>
+            <h2 id="katalog-title" class="mt-2 text-3xl font-extrabold sm:text-4xl">Anime, Drama, Manga, Light Novel</h2>
+          </div>
+          <a href="#harga" class="text-sm font-bold text-fuchsia-300 hover:text-fuchsia-200">Lihat semua →</a>
+        </div>
+
+        <!-- Katalog dari API FlipPlay: GET /api/media (di-render js/media.js) -->
+        <div id="api-media-loading" role="status" aria-live="polite" class="mt-8 rounded-3xl border border-white/10 bg-card p-10 text-center text-sm font-semibold text-slate-300">
+          Memuat konten FlipPlay dari API...
+        </div>
+
+        <div id="api-media-error" role="alert" class="mt-8 hidden rounded-3xl border border-red-400/30 bg-red-500/10 p-10 text-center">
+          <p id="api-media-error-text" class="text-sm font-semibold text-red-300"></p>
+          <button id="api-media-retry" type="button" class="mt-4 rounded-full bg-fuchsia-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-fuchsia-400">Coba Lagi</button>
+        </div>
+
+        <div id="api-media-grid" class="mt-8 hidden grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+        <div id="api-media-empty" role="status" class="mt-8 hidden rounded-3xl border border-white/10 bg-card p-10 text-center text-sm font-semibold text-slate-400"></div>
+      </div>
+    </section>
+
+    <!-- ===== HARGA ===== -->
+    <section id="harga" aria-labelledby="harga-title" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <h2 id="harga-title" class="text-center text-3xl font-extrabold sm:text-4xl">Harga simpel, batal kapan saja</h2>
+      <p class="mt-2 text-center text-slate-400">Fondasi untuk modul berikutnya: autentikasi, langganan, &amp; pembayaran.</p>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <article class="rounded-3xl border border-white/10 bg-card p-7">
+          <h3 class="font-bold">Gratis</h3>
+          <p class="mt-2 text-3xl font-extrabold">Rp0</p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>✓ 100+ judul pilihan</li>
+            <li>✓ Resolusi 720p + iklan</li>
+            <li>✓ Baca 3 chapter/hari</li>
+          </ul>
+          <a href="#kontak" class="mt-6 block rounded-full border border-white/20 py-2.5 text-center text-sm font-bold hover:bg-white/10">Pilih Gratis</a>
+        </article>
+
+        <article class="rounded-3xl border-2 border-fuchsia-500 bg-card p-7">
+          <h3 class="font-bold text-fuchsia-300">Premium ★ Populer</h3>
+          <p class="mt-2 text-3xl font-extrabold">Rp39rb<span class="text-base font-normal text-slate-400">/bln</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>✓ Semua 1.200+ judul</li>
+            <li>✓ 1080p/4K tanpa iklan</li>
+            <li>✓ Download offline</li>
+          </ul>
+          <a href="#kontak" class="mt-6 block rounded-full bg-fuchsia-500 py-2.5 text-center text-sm font-bold hover:bg-fuchsia-400">Pilih Premium</a>
+        </article>
+
+        <article class="rounded-3xl border border-white/10 bg-card p-7">
+          <h3 class="font-bold">Ultimate</h3>
+          <p class="mt-2 text-3xl font-extrabold">Rp69rb<span class="text-base font-normal text-slate-400">/bln</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300">
+            <li>✓ 4 profil + 4K HDR</li>
+            <li>✓ Early access chapter</li>
+            <li>✓ Merch eksklusif</li>
+          </ul>
+          <a href="#kontak" class="mt-6 block rounded-full border border-white/20 py-2.5 text-center text-sm font-bold hover:bg-white/10">Pilih Ultimate</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== KONTAK ===== -->
+    <section id="kontak" aria-labelledby="kontak-title" class="border-t border-white/10 bg-white/[0.02]">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div>
+          <h2 id="kontak-title" class="text-3xl font-extrabold sm:text-4xl">Hubungi tim FlipPlay</h2>
+          <p class="mt-3 text-slate-400">
+            Mau kerjasama konten, feedback, atau early access? Isi form, kami balas &lt; 1×24 jam.
+          </p>
+
+          <address class="mt-6 space-y-3 text-sm not-italic text-slate-300">
+            <p>📧 <a href="mailto:halo@flipplay.id" class="hover:text-white">adityasaputra2501@webmail.umm.ac.id</a></p>
+            <p>📍 Jl. Margo Basuki, Malang, Indonesia</p>
+            <p>📞 +62 858-4542-0922</p>
+          </address>
+        </div>
+
+        <form id="contactForm" action="#" method="post" class="rounded-3xl border border-white/10 bg-card p-6 sm:p-8" aria-label="Form kontak">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="nama" class="mb-1.5 block text-sm font-semibold">Nama</label>
+              <input
+                id="nama"
+                name="nama"
+                required
+                placeholder="Nama kamu"
+                class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-fuchsia-400"
+              />
+            </div>
+            <div>
+              <label for="email" class="mb-1.5 block text-sm font-semibold">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="kamu@email.com"
+                class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-fuchsia-400"
+              />
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label for="topik" class="mb-1.5 block text-sm font-semibold">Topik</label>
+            <select
+              id="topik"
+              name="topik"
+              class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none focus:border-fuchsia-400"
+            >
+              <option>Feedback produk</option>
+              <option>Kerjasama konten</option>
+              <option>Bantuan akun</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+
+          <div class="mt-4">
+            <label for="pesan" class="mb-1.5 block text-sm font-semibold">Pesan</label>
+            <textarea
+              id="pesan"
+              name="pesan"
+              rows="4"
+              required
+              placeholder="Tulis pesanmu..."
+              class="w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-sm outline-none placeholder:text-slate-500 focus:border-fuchsia-400"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="mt-6 w-full rounded-full bg-fuchsia-500 py-3.5 text-sm font-bold hover:bg-fuchsia-400">Kirim Pesan</button>
+          <p id="formMsg" role="status" class="mt-3 hidden text-center text-sm text-emerald-300">Terima kasih! Pesanmu sudah terkirim. ✅</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="border-t border-white/10">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div>
+        <p class="text-lg font-extrabold">Flip<span class="text-fuchsia-400">Play</span></p>
+        <p class="mt-2 text-sm text-slate-400">Anime, drama, manga &amp; light novel dalam satu aplikasi.</p>
+      </div>
+
+      <nav aria-label="Footer produk">
+        <p class="font-bold">Produk</p>
+        <ul class="mt-3 space-y-2 text-sm text-slate-400">
+          <li><a href="#fitur" class="hover:text-white">Fitur</a></li>
+          <li><a href="#katalog" class="hover:text-white">Katalog</a></li>
+          <li><a href="#harga" class="hover:text-white">Harga</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Footer perusahaan">
+        <p class="font-bold">Perusahaan</p>
+        <ul class="mt-3 space-y-2 text-sm text-slate-400">
+          <li><a href="#" class="hover:text-white">Tentang</a></li>
+          <li><a href="#" class="hover:text-white">Karier</a></li>
+          <li><a href="#kontak" class="hover:text-white">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="font-bold">Ikuti kami</p>
+        <div class="mt-3 flex gap-2">
+          <a href="#" aria-label="Instagram" class="rounded-lg bg-white/10 px-3 py-2 hover:bg-white/20">IG</a>
+          <a href="#" aria-label="X" class="rounded-lg bg-white/10 px-3 py-2 hover:bg-white/20">X</a>
+          <a href="#" aria-label="YouTube" class="rounded-lg bg-white/10 px-3 py-2 hover:bg-white/20">YT</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-500">
+      © <span id="year"></span> FlipPlay • Demo Praktikum Web Modul 6 — Integrasi Frontend &amp; REST API
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPT ===== -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/media.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
